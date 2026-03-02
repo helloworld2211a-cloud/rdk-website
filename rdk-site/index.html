@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RDK – Royal Dragon Kings 🏏</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.jpeg">
+<style>
+:root {
+  --gold: #FFB700;
+  --gold2: #FF8C00;
+  --dark: #0A0A0F;
+  --dark2: #111118;
+  --dark3: #1A1A24;
+  --card: #16161F;
+  --border: #2A2A3A;
+  --text: #E8E8F0;
+  --muted: #888899;
+  --green: #00E676;
+  --red: #FF4444;
+  --blue: #4FC3F7;
+  --purple: #B388FF;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── BACKGROUND ── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(255,183,0,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% 80%, rgba(79,195,247,0.04) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top:0; z-index:100;
+  background: rgba(10,10,15,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items:center; gap:6px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+.nav-brand {
+  font-family:'Bebas Neue'; font-size:22px; color:var(--gold);
+  white-space:nowrap; padding:12px 12px 12px 0;
+  border-right:1px solid var(--border); margin-right:6px;
+}
+.logo {
+  height: 28px;
+  width: auto;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.nav-tab {
+  padding:12px 14px; font-size:13px; font-weight:600;
+  color:var(--muted); cursor:pointer; white-space:nowrap;
+  border-bottom:2px solid transparent; transition:all .2s;
+  background:none; border-top:none; border-left:none; border-right:none;
+  font-family:'Rajdhani';
+}
+.nav-tab:hover{color:var(--text)}
+.nav-tab.active{color:var(--gold); border-bottom-color:var(--gold)}
+
+/* ── MAIN ── */
+main { max-width:1000px; margin:0 auto; padding:24px 16px 80px; position:relative; z-index:1; }
+
+/* ── SECTIONS ── */
+.section { display:none }
+.section.active { display:block }
+
+/* ── HERO ── */
+.hero {
+  text-align:center; padding:48px 0 32px;
+  background: linear-gradient(180deg, rgba(255,183,0,0.05) 0%, transparent 100%);
+  border-radius:16px; margin-bottom:32px;
+}
+.hero-logo {
+  font-family:'Bebas Neue'; font-size:clamp(56px,12vw,96px);
+  background: linear-gradient(135deg, #FFD700, #FF8C00, #FFD700);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text; line-height:1;
+  filter: drop-shadow(0 0 30px rgba(255,183,0,0.4));
+}
+.hero-sub {
+  font-family:'Space Mono'; font-size:12px; letter-spacing:4px;
+  color:var(--gold2); text-transform:uppercase; margin-top:8px;
+}
+.hero-badges { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:20px; }
+.badge {
+  padding:6px 16px; border-radius:20px; font-size:12px; font-weight:700;
+  font-family:'Space Mono'; letter-spacing:1px;
+}
+.badge-gold { background:rgba(255,183,0,0.15); border:1px solid rgba(255,183,0,0.4); color:var(--gold); }
+.badge-blue { background:rgba(79,195,247,0.12); border:1px solid rgba(79,195,247,0.3); color:var(--blue); }
+
+/* ── SECTION HEADER ── */
+.sec-header {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:24px; padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+.sec-icon { font-size:28px; }
+.sec-title { font-family:'Bebas Neue'; font-size:32px; color:var(--gold); letter-spacing:1px; }
+.sec-desc { font-size:13px; color:var(--muted); margin-left:auto; }
+
+/* ── CARDS ── */
+.card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:20px;
+  transition: border-color .2s;
+}
+.card:hover{border-color:rgba(255,183,0,0.3)}
+
+/* ── REGISTRATION TABLE ── */
+.reg-info {
+  background: linear-gradient(135deg, rgba(255,183,0,0.08), rgba(255,140,0,0.04));
+  border:1px solid rgba(255,183,0,0.25); border-radius:12px;
+  padding:16px 20px; margin-bottom:20px;
+  display:flex; gap:16px; flex-wrap:wrap; align-items:center;
+}
+.reg-info-item { font-size:13px; color:var(--muted); }
+.reg-info-item span { color:var(--gold); font-weight:700; }
+
+.table-wrap { overflow-x:auto; border-radius:12px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+thead tr { background: linear-gradient(135deg, #1E1E2E, #252535); }
+th {
+  padding:12px 10px; text-align:left; font-family:'Space Mono';
+  font-size:10px; letter-spacing:1px; color:var(--gold);
+  white-space:nowrap; border-bottom:2px solid var(--gold2);
+  position:sticky; top:0;
+}
+td {
+  padding:10px 10px; border-bottom:1px solid var(--border);
+  vertical-align:middle; color:var(--text);
+}
+tr:hover td{background:rgba(255,255,255,0.02)}
+
+/* Editable cells */
+.editable {
+  background:rgba(255,183,0,0.04); border:1px solid rgba(255,183,0,0.15);
+  border-radius:6px; padding:6px 8px; min-width:80px;
+  color:var(--text); font-family:'Rajdhani'; font-size:13px; font-weight:500;
+  cursor:text; outline:none; width:100%;
+  transition:border-color .2s, background .2s;
+}
+.editable:focus {
+  border-color:var(--gold); background:rgba(255,183,0,0.08);
+  box-shadow:0 0 0 2px rgba(255,183,0,0.15);
+}
+.editable[placeholder]:empty:before {
+  content:attr(placeholder); color:var(--muted); font-style:italic;
+}
+
+select.editable {
+  appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23FFB700'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 8px center;
+  padding-right:24px; cursor:pointer;
+}
+
+.pos-num {
+  font-family:'Bebas Neue'; font-size:18px; color:var(--gold);
+  text-align:center; width:32px;
+}
+.squad-role {
+  font-size:11px; color:var(--muted);
+  background:var(--dark3); padding:3px 8px; border-radius:4px;
+  white-space:nowrap;
+}
+.player-filled { color:var(--green) !important; font-weight:700; }
+.reserve-row td { opacity:.75; }
+.reserve-row td:first-child::after { content:' R'; font-size:9px; color:var(--purple); }
+
+/* Save btn */
+.save-btn {
+  background:linear-gradient(135deg, var(--gold), var(--gold2));
+  color:#000; border:none; padding:12px 32px; border-radius:8px;
+  font-family:'Bebas Neue'; font-size:18px; letter-spacing:1px;
+  cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:8px;
+}
+.save-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,183,0,0.3); }
+.save-btn:active { transform:translateY(0); }
+
+.export-btn {
+  background:var(--dark3); color:var(--text); border:1px solid var(--border);
+  padding:12px 24px; border-radius:8px; font-family:'Bebas Neue'; font-size:16px;
+  letter-spacing:1px; cursor:pointer; transition:all .2s;
+}
+.export-btn:hover { border-color:var(--gold); color:var(--gold); }
+
+.btn-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; align-items:center; }
+.save-status { font-size:12px; color:var(--green); font-family:'Space Mono'; }
+
+/* ── ROLES SECTION ── */
+.role-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+.role-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:20px; position:relative; overflow:hidden;
+}
+.role-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+}
+.role-card.bat::before { background:linear-gradient(90deg,var(--gold),var(--gold2)); }
+.role-card.bowl::before { background:linear-gradient(90deg,var(--red),#FF8A65); }
+.role-card.all::before { background:linear-gradient(90deg,var(--blue),var(--purple)); }
+.role-card.wk::before { background:linear-gradient(90deg,var(--green),#69F0AE); }
+
+.role-name {
+  font-family:'Bebas Neue'; font-size:22px; letter-spacing:1px; margin-bottom:4px;
+}
+.role-tag {
+  display:inline-block; padding:2px 10px; border-radius:12px; font-size:11px;
+  font-weight:700; font-family:'Space Mono'; margin-bottom:12px;
+}
+.tag-bat { background:rgba(255,183,0,0.15); color:var(--gold); }
+.tag-bowl { background:rgba(255,68,68,0.15); color:var(--red); }
+.tag-all { background:rgba(79,195,247,0.15); color:var(--blue); }
+.tag-wk { background:rgba(0,230,118,0.15); color:var(--green); }
+.role-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+.role-tips { margin-top:12px; }
+.tip-item { display:flex; gap:8px; font-size:12px; padding:4px 0; }
+.tip-dot { color:var(--gold); flex-shrink:0; margin-top:2px; }
+
+/* ── BOWLING PLAN ── */
+.over-grid { display:grid; grid-template-columns:repeat(8,1fr); gap:4px; margin:16px 0; }
+.over-box {
+  aspect-ratio:1; border-radius:8px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  font-family:'Space Mono'; cursor:pointer; transition:all .2s;
+  border:1px solid var(--border);
+}
+.over-box:hover { transform:scale(1.05); }
+.over-num { font-size:18px; font-weight:700; }
+.over-label { font-size:9px; color:var(--muted); margin-top:2px; line-height:1.2; }
+.over-fast { background:rgba(255,68,68,0.12); border-color:rgba(255,68,68,0.3); }
+.over-fast .over-num { color:var(--red); }
+.over-medium { background:rgba(255,183,0,0.1); border-color:rgba(255,183,0,0.3); }
+.over-medium .over-num { color:var(--gold); }
+.over-spin { background:rgba(179,136,255,0.1); border-color:rgba(179,136,255,0.3); }
+.over-spin .over-num { color:var(--purple); }
+.over-death { background:rgba(255,68,68,0.2); border-color:rgba(255,68,68,0.5); }
+.over-death .over-num { color:#FF6B6B; }
+.legend-row { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:12px; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
+.legend-dot { width:10px; height:10px; border-radius:2px; }
+
+/* ── MEETING SECTION ── */
+.meeting-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:640px){.meeting-grid{grid-template-columns:1fr}}
+
+.training-cat {
+  background:var(--card); border:1px solid var(--border); border-radius:12px;
+  overflow:hidden;
+}
+.training-cat-head {
+  padding:14px 18px;
+  display:flex; align-items:center; gap:10px;
+}
+.training-cat-head.equip { background:linear-gradient(135deg,rgba(0,230,118,0.1),transparent); }
+.training-cat-head.no-equip { background:linear-gradient(135deg,rgba(79,195,247,0.1),transparent); }
+.training-cat-head.bat-specific { background:linear-gradient(135deg,rgba(255,183,0,0.1),transparent); }
+.training-cat-head.bowl-specific { background:linear-gradient(135deg,rgba(255,68,68,0.1),transparent); }
+.cat-title { font-family:'Bebas Neue'; font-size:20px; letter-spacing:1px; }
+.training-list { padding:16px 18px; display:flex; flex-direction:column; gap:8px; }
+.train-item {
+  background:var(--dark3); border-radius:8px; padding:10px 14px;
+  display:flex; gap:10px; align-items:flex-start; font-size:13px;
+}
+.train-icon { font-size:16px; flex-shrink:0; }
+.train-text { color:var(--text); }
+.train-sub { color:var(--muted); font-size:11px; margin-top:2px; }
+
+/* ── MINDSET ── */
+.mindset-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+.mindset-card {
+  background:var(--card); border:1px solid var(--border); border-radius:12px;
+  padding:18px; text-align:center;
+}
+.mindset-icon { font-size:36px; margin-bottom:8px; }
+.mindset-title { font-family:'Bebas Neue'; font-size:20px; color:var(--gold); margin-bottom:6px; }
+.mindset-text { font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* ── PLAYER ROLES SECTION ── */
+.player-role-table { display:flex; flex-direction:column; gap:10px; }
+.player-role-row {
+  background:var(--card); border:1px solid var(--border); border-radius:10px;
+  padding:14px 18px; display:grid;
+  grid-template-columns:40px 1fr 1fr 1fr;
+  gap:12px; align-items:center;
+  transition:border-color .2s;
+}
+.player-role-row:hover { border-color:rgba(255,183,0,0.3); }
+.player-pos { font-family:'Bebas Neue'; font-size:24px; color:var(--gold); text-align:center; }
+.player-info h4 { font-size:15px; font-weight:700; }
+.player-info p { font-size:11px; color:var(--muted); }
+.role-assignment { font-size:12px; }
+.role-assignment strong { font-size:13px; display:block; margin-bottom:2px; }
+.eight-over-role { font-size:11px; color:var(--muted); }
+.eight-over-role strong { color:var(--blue); }
+
+@media(max-width:600px){
+  .player-role-row { grid-template-columns:36px 1fr; }
+  .player-role-row > div:nth-child(3),
+  .player-role-row > div:nth-child(4) { grid-column:2; }
+}
+
+/* ── INFO BOXES ── */
+.info-box {
+  border-radius:10px; padding:14px 18px; margin:16px 0;
+  display:flex; gap:12px; font-size:13px;
+}
+.info-box.tip { background:rgba(255,183,0,0.06); border:1px solid rgba(255,183,0,0.2); }
+.info-box.warn { background:rgba(255,68,68,0.06); border:1px solid rgba(255,68,68,0.2); }
+.info-box.info { background:rgba(79,195,247,0.06); border:1px solid rgba(79,195,247,0.2); }
+.info-icon { font-size:20px; flex-shrink:0; }
+.info-text { color:var(--muted); }
+.info-text strong { color:var(--text); display:block; margin-bottom:4px; }
+
+/* ── COLLAPSIBLES ── */
+.collapsible-head {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 18px; cursor:pointer; user-select:none;
+  background:var(--dark3); border-radius:10px;
+  margin-bottom:4px; transition:background .2s;
+}
+.collapsible-head:hover { background:var(--dark2); }
+.collapsible-head h3 { font-family:'Bebas Neue'; font-size:20px; letter-spacing:1px; }
+.collapsible-chevron { font-size:18px; transition:transform .3s; color:var(--gold); }
+.collapsible-chevron.open { transform:rotate(180deg); }
+.collapsible-body { display:none; padding:4px 0 16px; }
+.collapsible-body.open { display:block; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:24px; right:24px; z-index:999;
+  background:var(--green); color:#000; padding:12px 24px;
+  border-radius:8px; font-family:'Space Mono'; font-size:13px; font-weight:700;
+  transform:translateY(80px); opacity:0;
+  transition:all .3s; pointer-events:none;
+}
+.toast.show { transform:translateY(0); opacity:1; }
+
+/* ── MEETING AGENDA ── */
+.agenda-list { display:flex; flex-direction:column; gap:8px; }
+.agenda-item {
+  display:flex; gap:14px; align-items:flex-start;
+  background:var(--dark3); border-radius:8px; padding:12px 16px;
+}
+.agenda-time {
+  font-family:'Space Mono'; font-size:11px; color:var(--gold);
+  min-width:50px; margin-top:2px;
+}
+.agenda-text h4 { font-size:14px; font-weight:700; margin-bottom:2px; }
+.agenda-text p { font-size:12px; color:var(--muted); }
+
+/* ── STATS ROW ── */
+.stats-row { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0; }
+.stat-box {
+  flex:1; min-width:100px; background:var(--card); border:1px solid var(--border);
+  border-radius:10px; padding:14px; text-align:center;
+}
+.stat-num { font-family:'Bebas Neue'; font-size:32px; color:var(--gold); line-height:1; }
+.stat-label { font-size:11px; color:var(--muted); margin-top:4px; }
+
+.nav-brand img {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+}
+/* ===== MOBILE OPTIMIZATION ===== */
+@media (max-width: 768px) {
+
+main {
+  padding: 16px 12px 60px;
+}
+
+.hero {
+  padding: 32px 12px 24px;
+}
+
+.nav-tab {
+  padding: 14px 16px;
+  font-size: 14px;
+}
+
+.over-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.save-btn,
+.export-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-row {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.role-grid {
+  grid-template-columns: 1fr;
+}
+
+.stats-row {
+  gap: 8px;
+}
+
+.stat-box {
+  min-width: 80px;
+  padding: 12px;
+}
+
+.logo {
+  height: 24px;
+}
+}
+
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Data Saved Locally!</div>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-brand">
+        <img src="favicon.jpeg" alt="RDK Logo" class="logo">
+        <span>RDK</span>
+      </div>
+
+  <button class="nav-tab active" onclick="showTab('home')">HOME</button>
+  <button class="nav-tab" onclick="showTab('register')">REGISTRATION</button>
+  <button class="nav-tab" onclick="showTab('roles')">PLAYER ROLES</button>
+  <button class="nav-tab" onclick="showTab('strategy')">8-OVER STRATEGY</button>
+  <button class="nav-tab" onclick="showTab('meeting')">TEAM MEETING</button>
+  <button class="nav-tab" onclick="showTab('training')">TRAINING PLAN</button>
+</nav>
+
+<main>
+<!-- ══ HOME ══ -->
+<section class="section active" id="sec-home">
+  <div class="hero">
+    <div class="hero-logo">ROYAL DRAGON KINGS</div>
+    <div class="hero-sub">Cricket · Passion · Glory</div>
+    <div class="hero-badges">
+      <span class="badge badge-gold">🏆 15-Member Squad</span>
+      <span class="badge badge-blue">⚡ 8-Over Format</span>
+      <span class="badge badge-gold">🐉 RDK</span>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num">15</div><div class="stat-label">Squad Size</div></div>
+    <div class="stat-box"><div class="stat-num">11</div><div class="stat-label">Playing XI</div></div>
+    <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">Reserves</div></div>
+    <div class="stat-box"><div class="stat-num">8</div><div class="stat-label">Overs</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h2 style="font-family:'Bebas Neue';font-size:24px;color:var(--gold);margin-bottom:12px">📋 HOW TO USE THIS APP</h2>
+    <div style="display:grid;gap:10px">
+      <div class="info-box tip">
+        <span class="info-icon">📝</span>
+        <div class="info-text"><strong>REGISTRATION TAB</strong>Each player fills in their details — name, jersey, batting/bowling style. Works directly in the browser. No Excel or any app needed. Captain saves the data.</div>
+      </div>
+      <div class="info-box info">
+        <span class="info-icon">🎯</span>
+        <div class="info-text"><strong>PLAYER ROLES TAB</strong>See which role each batting position plays in an 8-over match — anchor, striker, finisher, etc. Critical mindset for every player.</div>
+      </div>
+      <div class="info-box tip">
+        <span class="info-icon">⚡</span>
+        <div class="info-text"><strong>8-OVER STRATEGY TAB</strong>Full bowling rotation plan, over-by-over breakdown, and batting order mindset for an 8-over T8 format game.</div>
+      </div>
+      <div class="info-box info">
+        <span class="info-icon">🤝</span>
+        <div class="info-text"><strong>TEAM MEETING TAB</strong>Complete agenda with role discussions, mindset talks, and captain's message. Share this screen during meeting.</div>
+      </div>
+      <div class="info-box tip">
+        <span class="info-icon">🏋️</span>
+        <div class="info-text"><strong>TRAINING PLAN TAB</strong>Home training drills — with equipment and without. Batsman, bowler, and allrounder-specific routines.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REGISTRATION ══ -->
+<section class="section" id="sec-register">
+  <div class="sec-header">
+    <span class="sec-icon">📋</span>
+    <div>
+      <div class="sec-title">SQUAD REGISTRATION</div>
+      <div style="font-size:12px;color:var(--muted)">Fill directly in browser — no Excel needed</div>
+    </div>
+  </div>
+
+  <div class="reg-info">
+    <div class="reg-info-item">Team: <span>Royal Dragon Kings (RDK)</span></div>
+    <div class="reg-info-item">Format: <span>8-Over / 10-Over</span></div>
+    <div class="reg-info-item">Squad Size: <span>15 Players</span></div>
+    <div class="reg-info-item">Playing XI: <span>11</span> + Reserves: <span>4</span></div>
+  </div>
+
+  <div class="info-box tip" style="margin-bottom:16px">
+    <span class="info-icon">✏️</span>
+    <div class="info-text"><strong>EDITABLE CELLS</strong>Click any gold-highlighted cell to edit. Your captain and you can fill this during the meeting. Click "SAVE DATA" to save everything in the browser. Click "EXPORT AS TEXT" to copy all filled data.</div>
+  </div>
+
+  <div class="table-wrap">
+    <table id="regTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>POS</th>
+          <th>SQUAD ROLE</th>
+          <th>PLAYER NAME</th>
+          <th>JERSEY</th>
+          <th>PRIMARY ROLE</th>
+          <th>SECONDARY ROLE</th>
+          <th>BAT STYLE</th>
+          <th>BOWL STYLE</th>
+          <th>SPEED km/h</th>
+          <th>PHONE</th>
+          <th>REMARKS / SKILLS</th>
+        </tr>
+      </thead>
+      <tbody id="regBody"></tbody>
+    </table>
+  </div>
+
+  <div class="btn-row">
+    <button class="save-btn" onclick="saveData()">💾 SAVE DATA</button>
+    <button class="export-btn" onclick="exportData()">📤 EXPORT AS TEXT</button>
+    <button class="export-btn" onclick="clearData()">🗑 CLEAR</button>
+    <span class="save-status" id="saveStatus"></span>
+  </div>
+
+  <div style="margin-top:24px">
+    <div class="sec-header" style="margin-bottom:16px">
+      <span class="sec-icon">📊</span>
+      <div class="sec-title" style="font-size:22px">SQUAD COMPOSITION</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num" style="font-size:24px">6</div><div class="stat-label">Batters<br><span style="color:var(--gold);font-size:10px">5 XI + 1 Res</span></div></div>
+      <div class="stat-box"><div class="stat-num" style="font-size:24px">2</div><div class="stat-label">WK-Batters<br><span style="color:var(--gold);font-size:10px">1 XI + 1 Res</span></div></div>
+      <div class="stat-box"><div class="stat-num" style="font-size:24px">4</div><div class="stat-label">All-rounders<br><span style="color:var(--gold);font-size:10px">3 XI + 1 Res</span></div></div>
+      <div class="stat-box"><div class="stat-num" style="font-size:24px">3</div><div class="stat-label">Bowlers<br><span style="color:var(--gold);font-size:10px">2 XI + 1 Res</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PLAYER ROLES ══ -->
+<section class="section" id="sec-roles">
+  <div class="sec-header">
+    <span class="sec-icon">🎯</span>
+    <div class="sec-title">PLAYER ROLES — 8-OVER FORMAT</div>
+  </div>
+
+  <div class="info-box tip">
+    <span class="info-icon">⚡</span>
+    <div class="info-text"><strong>8-OVER FORMAT REALITY CHECK</strong>In 8 overs (48 balls), there is NO time for classical cricket. Every ball counts from the 1st. The mentality shift from 20-over cricket is massive — even your "anchor" must score at SR 130+. There are no gentle starts here.</div>
+  </div>
+
+  <h3 style="font-family:'Bebas Neue';font-size:22px;color:var(--gold);margin:20px 0 12px">🏏 BATTING ROLES</h3>
+  <div class="role-grid">
+    <div class="role-card bat">
+      <div class="role-name">POWERPLAY AGGRESSOR</div>
+      <span class="role-tag tag-bat">POSITIONS 1 & 2</span>
+      <div class="role-desc">The openers. In 8 overs the powerplay IS the whole game. Your job: take the field restrictions and score 40-50 runs in overs 1-3. Don't play yourself in — attack from ball one.</div>
+      <div class="role-tips">
+        <div class="tip-item"><span class="tip-dot">▸</span>Target: <strong>Strike Rate 150+</strong></div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Look for gaps, run hard between wickets</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>If set by over 2, go aerial</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Minimum 1 boundary per over</div>
+      </div>
+    </div>
+    <div class="role-card bat">
+      <div class="role-name">ANCHOR STRIKER</div>
+      <span class="role-tag tag-bat">POSITION 3</span>
+      <div class="role-desc">Not a classical anchor. You hold one end IF wickets fall, but you still score at 130+ SR. Your job is to keep the innings alive while rotating strike with hitters around you.</div>
+      <div class="role-tips">
+        <div class="tip-item"><span class="tip-dot">▸</span>SR 130-150 minimum</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Convert 1s to 2s aggressively</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Read the field — hit to gaps</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Be the calming influence if 2 wickets fall</div>
+      </div>
+    </div>
+    <div class="role-card bat">
+      <div class="role-name">MID-INNINGS BUILDER</div>
+      <span class="role-tag tag-bat">POSITION 4</span>
+      <div class="role-desc">Overs 3-5 are yours. You bridge powerplay and death overs. Score at 130+ SR, find the gaps, and set up the finishers. One boundary per over is your mission.</div>
+      <div class="role-tips">
+        <div class="tip-item"><span class="tip-dot">▸</span>Read the match situation quickly</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>If score is 50/0 — explode immediately</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>If 30/2 — stabilize for 3 balls then go</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>No dot balls after over 4</div>
+      </div>
+    </div>
+    <div class="role-card bat">
+      <div class="role-name">POWER HITTER</div>
+      <span class="role-tag tag-bat">POSITION 5</span>
+      <div class="role-desc">The designated hitter. You come in at overs 4-5 and go big immediately. Boundaries and sixes are your only language. Do not play conservative cricket at position 5 in T8 format.</div>
+      <div class="role-tips">
+        <div class="tip-item"><span class="tip-dot">▸</span>Target SR 170+</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Look to clear the boundary from ball 1</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Pick the right ball — full or short</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>2-3 sixes in your innings is the goal</div>
+      </div>
+    </div>
+    <div class="role-card wk">
+      <div class="role-name">WK-FINISHER</div>
+      <span class="role-tag tag-wk">POSITION 6 (WK)</span>
+      <div class="role-desc">Wicket-keeper and death-over finisher. You need 360° hitting ability. Behind the stumps: sharp glovework, read the spinners, communicate with the captain. With the bat: score off any ball, any bowler.</div>
+      <div class="role-tips">
+        <div class="tip-item"><span class="tip-dot">▸</span>SR 160+ minimum at position 6</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Perfect for yorker-hitting practice</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Keep wickets = doubles pressure on batsmen</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Signal to bowlers — field placement decisions</div>
+      </div>
+    </div>
+    <div class="role-card all">
+      <div class="role-name">ALL-ROUND FINISHER</div>
+      <span class="role-tag tag-all">POSITION 7 </span>
+      <div class="role-desc">You at #7. Death-over specialist. Your yorkers are a weapon. With the bat: hit sixes in the last 3 overs. Bowl overs 7-8 (death). Running between wickets is your hidden weapon — your notes say it, use it.</div>
+      <div class="role-tips">
+        <div class="tip-item"><span class="tip-dot">▸</span>Bowl overs 7 or 8 — death specialist</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Bat: 20-25 runs from 10-12 balls</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Yorker, yorker, yorker at death</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Run hard — turn 1s to 2s, 2s to 3s</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>115-130 km/h with variation</div>
+      </div>
+    </div>
+    <div class="role-card all">
+      <div class="role-name">AR LOWER-ORDER HITTER</div>
+      <span class="role-tag tag-all">POSITION 8</span>
+      <div class="role-desc">Medium-pace all-rounder. Your bat needs to score 15+ in death. Bowl middle overs with variation — swing, seam, change of pace. Control is your primary weapon, not speed.</div>
+      <div class="role-tips">
+        <div class="tip-item"><span class="tip-dot">▸</span>Bat: Hit or run — no blocking</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Bowl overs 3 and 5 — middle control</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Off-cutters, slower balls = wicket opportunities</div>
+      </div>
+    </div>
+    <div class="role-card all">
+      <div class="role-name">SPIN FINISHER</div>
+      <span class="role-tag tag-all">POSITION 9</span>
+      <div class="role-desc">Spin all-rounder. Bowl overs 4 and 6 — the middle critical phase. Take wickets with flight and turn. Bat: a quick 10 runs can change a match at #9 in T8.</div>
+      <div class="role-tips">
+        <div class="tip-item"><span class="tip-dot">▸</span>Bowl in middle overs — create doubt</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>2 wickets in your 2 overs = game changer</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Vary flight, pace, and turn</div>
+      </div>
+    </div>
+    <div class="role-card bowl">
+      <div class="role-name">POWERPLAY ENFORCER</div>
+      <span class="role-tag tag-bowl">POSITIONS 10 & 11</span>
+      <div class="role-desc">Both fast bowlers. Bowl overs 1-2 and come back for overs 7-8 (death). Powerplay: full, swinging, attacking field. Death: full-length yorkers, no room, no bad balls. Your 4 overs (2 each) define the match.</div>
+      <div class="role-tips">
+        <div class="tip-item"><span class="tip-dot">▸</span>First 2 balls: full and straight</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Overs 7-8: only yorkers and high-pace bouncers</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Economy under 8 in powerplay = good</div>
+        <div class="tip-item"><span class="tip-dot">▸</span>Death: 2+ wickets per over is the target</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 8-OVER STRATEGY ══ -->
+<section class="section" id="sec-strategy">
+  <div class="sec-header">
+    <span class="sec-icon">⚡</span>
+    <div class="sec-title">8-OVER BATTLE PLAN</div>
+  </div>
+
+  <div class="info-box warn">
+    <span class="info-icon">🔥</span>
+    <div class="info-text"><strong>T8 FORMAT — DIFFERENT RULES IN YOUR HEAD</strong>Target score: 90-110 runs. Every over must produce 11+ runs. One bad over (5 runs) means the next over needs 17. There is NO recovery time. Every single player must understand this pressure.</div>
+  </div>
+
+  <!-- BOWLING PLAN -->
+  <div class="collapsible-head" onclick="toggleCollapse(this)">
+    <h3>🎳 BOWLING ROTATION PLAN</h3>
+    <span class="collapsible-chevron">▼</span>
+  </div>
+  <div class="collapsible-body open">
+    <div class="legend-row">
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(255,68,68,0.6)"></div>Fast/Powerplay</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(255,183,0,0.6)"></div>Medium/Control</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(179,136,255,0.6)"></div>Spin</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(255,68,68,0.9)"></div>Death Over</div>
+    </div>
+    <div class="over-grid">
+      <div class="over-box over-fast"><div class="over-num">1</div><div class="over-label">Fast 1<br>Powerplay</div></div>
+      <div class="over-box over-fast"><div class="over-num">2</div><div class="over-label">Fast 2<br>Early Pressure</div></div>
+      <div class="over-box over-medium"><div class="over-num">3</div><div class="over-label">AR Fast/Med<br>Control</div></div>
+      <div class="over-box over-spin"><div class="over-num">4</div><div class="over-label">AR Spin<br>Variation</div></div>
+      <div class="over-box over-medium"><div class="over-num">5</div><div class="over-label">AR Med<br>Middle</div></div>
+      <div class="over-box over-spin"><div class="over-num">6</div><div class="over-label">AR Spin<br>Pressure</div></div>
+      <div class="over-box over-death"><div class="over-num">7</div><div class="over-label">Fast 1 / AR<br>⚡ DEATH</div></div>
+      <div class="over-box over-death"><div class="over-num">8</div><div class="over-label">Fast 2 / AR<br>⚡ DEATH</div></div>
+    </div>
+    <div style="margin-top:16px;display:grid;gap:8px">
+      <div class="train-item">
+        <span class="train-icon">🔴</span>
+        <div><div class="train-text"><strong>Overs 1-2 (Powerplay):</strong> Fast bowlers attack. Full length, swing, movement. Attack early wickets. Field: slip, gully, mid-on inside circle.</div></div>
+      </div>
+      <div class="train-item">
+        <span class="train-icon">🟡</span>
+        <div><div class="train-text"><strong>Overs 3-6 (Middle Phase):</strong> 4 overs for all-rounders. Mix of medium and spin. Take wickets with variation. Economy target: under 9 per over.</div></div>
+      </div>
+      <div class="train-item">
+        <span class="train-icon">🔴</span>
+        <div><div class="train-text"><strong>Overs 7-8 (Death):</strong> Fast bowlers return + allrounder-specific. ONLY yorkers and pace variations. No full-tosses. No half-trackers. Target: 2 wickets + under 16 runs in 2 overs.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BATTING STRATEGY -->
+  <div class="collapsible-head" onclick="toggleCollapse(this)" style="margin-top:12px">
+    <h3>🏏 BATTING STRATEGY BY OVER</h3>
+    <span class="collapsible-chevron">▼</span>
+  </div>
+  <div class="collapsible-body open">
+    <div style="display:grid;gap:8px">
+      <div class="train-item">
+        <span class="train-icon">1️⃣</span>
+        <div><div class="train-text"><strong>Over 1 — Set the Tone:</strong> 8-10 runs minimum. Rotate strike, find gaps. One boundary. NO big swings and misses early. Hit the bad ball hard.</div></div>
+      </div>
+      <div class="train-item">
+        <span class="train-icon">2️⃣</span>
+        <div><div class="train-text"><strong>Over 2 — Accelerate:</strong> 10-12 runs. Both openers should be set now. Attack anything loose. Boundary every 3-4 balls.</div></div>
+      </div>
+      <div class="train-item">
+        <span class="train-icon">3️⃣</span>
+        <div><div class="train-text"><strong>Over 3 — Powerplay Ends:</strong> 35-40 total target. Use the last powerplay ball. #3 batter ready to strike. Hit to the on side — spinner coming.</div></div>
+      </div>
+      <div class="train-item">
+        <span class="train-icon">4️⃣</span>
+        <div><div class="train-text"><strong>Overs 4-5 — Score Board Pressure:</strong> 55-65 total target. Hit over mid-wicket and long-on. Power hitter (#5) should be in now. Two boundaries per over minimum.</div></div>
+      </div>
+      <div class="train-item">
+        <span class="train-icon">6️⃣</span>
+        <div><div class="train-text"><strong>Over 6 — Death Setup:</strong> 75 total target. WK-finisher and allrounder-specific. Clear the boundaries. Pick the fielder and hit over them.</div></div>
+      </div>
+      <div class="train-item">
+        <span class="train-icon">⚡</span>
+        <div><div class="train-text"><strong>Overs 7-8 — DEATH OVER BLITZ:</strong> Need 25-30 runs. Pure carnage. Sixes needed. Yorkers hit over long-off. Mishit boundary is better than a single. Go for broke — it's only 8 overs.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIELDING -->
+  <div class="collapsible-head" onclick="toggleCollapse(this)" style="margin-top:12px">
+    <h3>🧤 FIELDING POSITIONS & MINDSET</h3>
+    <span class="collapsible-chevron">▼</span>
+  </div>
+  <div class="collapsible-body open">
+    <div style="display:grid;gap:8px">
+      <div class="train-item"><span class="train-icon">⭕</span><div><div class="train-text"><strong>Powerplay (Overs 1-3):</strong> Max 2 fielders outside circle. Place: slip, gully, mid-on, mid-off, square leg. Attack formation.</div></div></div>
+      <div class="train-item"><span class="train-icon">🟡</span><div><div class="train-text"><strong>Middle Overs (4-6):</strong> Up to 5 fielders outside. Saving singles on boundaries. Deep mid-wicket, long-on, fine leg, deep point, deep cover.</div></div></div>
+      <div class="train-item"><span class="train-icon">🔴</span><div><div class="train-text"><strong>Death (7-8):</strong> All fielders on boundary. Only bowler, wicket-keeper, and 1 inside. Protect every boundary. Attack only the yorker on the stumps.</div></div></div>
+      <div class="train-item"><span class="train-icon">🏃</span><div><div class="train-text"><strong>Fielding Mindset:</strong> Every run saved is a run scored. Sprint to every ball. No lazy running. One direct hit can win a tight match. Every RDK player must be athletic in the field.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TEAM MEETING ══ -->
+<section class="section" id="sec-meeting">
+  <div class="sec-header">
+    <span class="sec-icon">🤝</span>
+    <div class="sec-title">TEAM MEETING AGENDA</div>
+  </div>
+
+  <div class="info-box info">
+    <span class="info-icon">📅</span>
+    <div class="info-text"><strong>HOW TO USE THIS</strong>Show this page on a shared screen or projector during your team meeting. Go through each section with the captain leading the discussion. Every player must understand their role before the match.</div>
+  </div>
+
+  <div class="sec-header" style="margin-top:24px"><span class="sec-icon">⏱️</span><div class="sec-title" style="font-size:22px">MEETING AGENDA</div></div>
+  <div class="agenda-list">
+    <div class="agenda-item"><div class="agenda-time">0:00</div><div class="agenda-text"><h4>1. Roll Call & Registration</h4><p>Each player fills their details in the Registration tab. Captain confirms all 15 members present.</p></div></div>
+    <div class="agenda-item"><div class="agenda-time">0:10</div><div class="agenda-text"><h4>2. Team Introduction — Who We Are</h4><p>Captain talks about RDK identity, colours, and what the team stands for. Play hard, respect the game.</p></div></div>
+    <div class="agenda-item"><div class="agenda-time">0:20</div><div class="agenda-text"><h4>3. Role Assignment Discussion</h4><p>Go through the Player Roles tab together. Every player must know: their batting position, bowling role, fielding zone.</p></div></div>
+    <div class="agenda-item"><div class="agenda-time">0:40</div><div class="agenda-text"><h4>4. 8-Over Strategy Walkthrough</h4><p>Captain explains the bowling rotation and batting plan. Every player must understand the over-by-over targets.</p></div></div>
+    <div class="agenda-item"><div class="agenda-time">1:00</div><div class="agenda-text"><h4>5. Training Plan Discussion</h4><p>Go through home training — what to practise with and without equipment. Commitment check from all players.</p></div></div>
+    <div class="agenda-item"><div class="agenda-time">1:15</div><div class="agenda-text"><h4>6. Mindset Talk (see below)</h4><p>Captain leads the mindset session. Read through each mindset pillar together.</p></div></div>
+    <div class="agenda-item"><div class="agenda-time">1:30</div><div class="agenda-text"><h4>7. Q&A + Team Oath</h4><p>Open questions. Everyone commits to: attend training, give 100%, respect every player's role.</p></div></div>
+  </div>
+
+  <div class="sec-header" style="margin-top:32px"><span class="sec-icon">🧠</span><div class="sec-title" style="font-size:22px">WINNING MINDSET</div></div>
+  <div class="mindset-grid">
+    <div class="mindset-card">
+      <div class="mindset-icon">🎯</div>
+      <div class="mindset-title">CLARITY OF ROLE</div>
+      <div class="mindset-text">Know exactly what your job is before every match. Opener = attack. Finisher = sixes. Bowler = economy + wickets. No confusion when you're on the field.</div>
+    </div>
+    <div class="mindset-card">
+      <div class="mindset-icon">🔥</div>
+      <div class="mindset-title">PRESSURE IS PRIVILEGE</div>
+      <div class="mindset-text">Last over, need 16 runs? That is the moment you train for. Embrace pressure — it means you matter. In 8 overs, every ball is a pressure ball. Get comfortable with it.</div>
+    </div>
+    <div class="mindset-card">
+      <div class="mindset-icon">🤝</div>
+      <div class="mindset-title">TRUST YOUR TEAMMATES</div>
+      <div class="mindset-text">Your wicket is YOUR responsibility. Their wicket is THEIR responsibility. Play your role. Trust them to play theirs. No micromanaging. Support loudly, criticise privately.</div>
+    </div>
+    <div class="mindset-card">
+      <div class="mindset-icon">📈</div>
+      <div class="mindset-title">PROCESS OVER RESULT</div>
+      <div class="mindset-text">Good shot selection, good line and length, sharp fielding — these win matches. Focus on doing the basics RIGHT on every ball. Results follow good processes.</div>
+    </div>
+    <div class="mindset-card">
+      <div class="mindset-icon">💪</div>
+      <div class="mindset-title">BODY LANGUAGE</div>
+      <div class="mindset-text">Head up, chest out at all times. Even when losing. The opposition reads your energy. An RDK player never looks beaten even when the scoreboard is tough. Walk tall, play taller.</div>
+    </div>
+    <div class="mindset-card">
+      <div class="mindset-icon">🐉</div>
+      <div class="mindset-title">ONE TEAM, ONE GOAL</div>
+      <div class="mindset-text">Individual performance means nothing if RDK loses. 40 off 20 balls that leads to a win is better than 60 that leads to a loss. Play for RDK, not for your stats.</div>
+    </div>
+  </div>
+
+  <div class="sec-header" style="margin-top:32px"><span class="sec-icon">👑</span><div class="sec-title" style="font-size:22px">CAPTAIN'S MESSAGE</div></div>
+  <div class="card" style="border-left:3px solid var(--gold)">
+    <p style="font-size:14px;line-height:1.8;color:var(--muted)">
+      <strong style="color:var(--gold);font-family:'Bebas Neue';font-size:18px;display:block;margin-bottom:8px">TO EVERY ROYAL DRAGON KING —</strong>
+      We are not just a cricket team. We are a group of players who chose to build something together. Every time you put on this jersey, you represent more than yourself — you represent every player who trained hard with you, who showed up when it was tough, who believed in what we are building.<br><br>
+      In 8-over cricket there is no hiding. No easy overs. No recovery time. Everything you are as a cricketer shows up in 48 balls. That is why we train. That is why we meet. That is why we talk about roles and mindset — so when the match begins, there is no confusion, only execution.<br><br>
+      Know your role. Trust your game. Play for the name on the front of the jersey, not the name on the back.<br><br>
+      <strong style="color:var(--text)">Let's go, Royal Dragon Kings. 🐉🏏</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ══ TRAINING ══ -->
+<section class="section" id="sec-training">
+  <div class="sec-header">
+    <span class="sec-icon">🏋️</span>
+    <div class="sec-title">HOME TRAINING PLAN</div>
+  </div>
+
+  <div class="info-box tip">
+    <span class="info-icon">🏠</span>
+    <div class="info-text"><strong>HOME TRAINING PHILOSOPHY</strong>You don't need a ground to get better. The best players in the world train in their bedroom, garden, and corridor. 30 minutes of focused practice every day beats 3 hours once a week. Consistency is everything.</div>
+  </div>
+
+  <div class="meeting-grid">
+    <!-- WITH EQUIPMENT -->
+    <div class="training-cat">
+      <div class="training-cat-head equip">
+        <span style="font-size:24px">🏏</span>
+        <div>
+          <div class="cat-title" style="color:var(--green)">WITH EQUIPMENT</div>
+          <div style="font-size:11px;color:var(--muted)">Bat, ball, stumps or wall</div>
+        </div>
+      </div>
+      <div class="training-list">
+        <div class="train-item">
+          <span class="train-icon">🎯</span>
+          <div>
+            <div class="train-text"><strong>Shadow Batting (15 min)</strong></div>
+            <div class="train-sub">Stand in batting stance. Practise drives, pulls, cuts, and scoops in slow motion then full speed. Focus on head position and bat swing path.</div>
+          </div>
+        </div>
+        <div class="train-item">
+          <span class="train-icon">🧱</span>
+          <div>
+            <div class="train-text"><strong>Wall Batting (20 min)</strong></div>
+            <div class="train-sub">Throw tennis ball against wall and play off the rebound. Practise different shots. Advance: throw harder, stand closer. Best solo batting drill.</div>
+          </div>
+        </div>
+        <div class="train-item">
+          <span class="train-icon">🎳</span>
+          <div>
+            <div class="train-text"><strong>Target Bowling (20 min)</strong></div>
+            <div class="train-sub">Mark a target with tape on a wall. Bowl at it. Yorker: bottom of wall. Good length: mark 4-5ft up. Off cutter: focus on finger position. Count accuracy out of 20 balls.</div>
+          </div>
+        </div>
+        <div class="train-item">
+          <span class="train-icon">🏃</span>
+          <div>
+            <div class="train-text"><strong>Running Between Wickets (15 min)</strong></div>
+            <div class="train-sub">Mark 22 yards (can be less). Sprint and turn drills. Back-and-forth explosive starts. Ground bat drill. Reaction calls. Essential for T8 format — every quick single matters.</div>
+          </div>
+        </div>
+        <div class="train-item">
+          <span class="train-icon">🧤</span>
+          <div>
+            <div class="train-text"><strong>Catching Practice (10 min)</strong></div>
+            <div class="train-sub">Tennis ball against wall catching. Low catches, high catches, one-handed. WK: glove catches from close range. Fielders: sharp flat catches at chest height.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WITHOUT EQUIPMENT -->
+    <div class="training-cat">
+      <div class="training-cat-head no-equip">
+        <span style="font-size:24px">💪</span>
+        <div>
+          <div class="cat-title" style="color:var(--blue)">WITHOUT EQUIPMENT</div>
+          <div style="font-size:11px;color:var(--muted)">Body, mind, and dedication</div>
+        </div>
+      </div>
+      <div class="training-list">
+        <div class="train-item">
+          <span class="train-icon">🏋️</span>
+          <div>
+            <div class="train-text"><strong>Cricket Fitness Circuit (25 min)</strong></div>
+            <div class="train-sub">10 squats → 10 lunges → 10 push-ups → 20sec plank → 5 explosive jump squats. Repeat 3 rounds. This builds the power base every cricketer needs.</div>
+          </div>
+        </div>
+        <div class="train-item">
+          <span class="train-icon">🎯</span>
+          <div>
+            <div class="train-text"><strong>Shadow Bowling (15 min)</strong></div>
+            <div class="train-sub">Full run-up in corridor or garden. Focus on action, wrist position, follow-through. Video yourself and compare to a pro you admire. Repeat 50 deliveries.</div>
+          </div>
+        </div>
+        <div class="train-item">
+          <span class="train-icon">⚡</span>
+          <div>
+            <div class="train-text"><strong>Footwork & Agility (15 min)</strong></div>
+            <div class="train-sub">Ladder drills (draw with chalk). Quick feet: in-in-out-out. Batting footwork: step forward to drive, step back to cut — in the crease. 10 reps × 4 sets.</div>
+          </div>
+        </div>
+        <div class="train-item">
+          <span class="train-icon">🧠</span>
+          <div>
+            <div class="train-text"><strong>Mental Visualisation (10 min)</strong></div>
+            <div class="train-sub">Sit quietly. Eyes closed. Visualise yourself batting/bowling perfectly. Picture your last-over yorker, your straight drive boundary. The brain cannot tell real from vividly imagined.</div>
+          </div>
+        </div>
+        <div class="train-item">
+          <span class="train-icon">🤸</span>
+          <div>
+            <div class="train-text"><strong>Flexibility & Recovery (10 min)</strong></div>
+            <div class="train-sub">Shoulder rotations, hip flexor stretch, hamstring stretch, wrist flexibility. Prevents injury. Every cricketer's career ends early because of flexibility neglect. Don't be that person.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE-SPECIFIC -->
+  <div style="margin-top:24px">
+    <div class="sec-header" style="margin-bottom:16px"><span class="sec-icon">🎯</span><div class="sec-title" style="font-size:22px">ROLE-SPECIFIC DRILLS</div></div>
+    <div class="meeting-grid">
+      <div class="training-cat">
+        <div class="training-cat-head bat-specific">
+          <span style="font-size:24px">🏏</span>
+          <div><div class="cat-title" style="color:var(--gold)">BATSMEN SPECIFIC</div><div style="font-size:11px;color:var(--muted)">For top-order & middle-order</div></div>
+        </div>
+        <div class="training-list">
+          <div class="train-item"><span class="train-icon">1</span><div><div class="train-text"><strong>Slog Sweep Drill</strong></div><div class="train-sub">Against spin: mark a spot on the floor, practise slog sweep in slow motion. Head stays still. Arms extend fully. 30 reps daily.</div></div></div>
+          <div class="train-item"><span class="train-icon">2</span><div><div class="train-text"><strong>Yorker Hitting Drill</strong></div><div class="train-sub">Draw a line on the floor (yorker length). Shadow-play the bottom-hand scoop, the inside-out flick, the hit-down-the-ground. 20 reps each.</div></div></div>
+          <div class="train-item"><span class="train-icon">3</span><div><div class="train-text"><strong>Shot Clock Practice</strong></div><div class="train-sub">Set a 30-second timer. In that time: shadow-bat 6 different shots, no repeating. Forces shot variety and decision speed. Cricket brain training.</div></div></div>
+          <div class="train-item"><span class="train-icon">4</span><div><div class="train-text"><strong>Running Callouts</strong></div><div class="train-sub">With a partner: one calls YES/NO/WAIT, other must react in 0.5 seconds and sprint/stop. Trains the brain for running judgment. Pure T8 survival skill.</div></div></div>
+        </div>
+      </div>
+      <div class="training-cat">
+        <div class="training-cat-head bowl-specific">
+          <span style="font-size:24px">🎳</span>
+          <div><div class="cat-title" style="color:var(--red)">BOWLERS SPECIFIC</div><div style="font-size:11px;color:var(--muted)">For pacers, mediums & spinners</div></div>
+        </div>
+        <div class="training-list">
+          <div class="train-item"><span class="train-icon">1</span><div><div class="train-text"><strong>Yorker Mastery </strong></div><div class="train-sub">Mark a tape on the floor at yorker length. Bowl (shadow or real) hitting that spot. Track: how many out of 20 land on target. Start at 8/20, work to 16/20.</div></div></div>
+          <div class="train-item"><span class="train-icon">2</span><div><div class="train-text"><strong>Off-Cutter Grip Practice</strong></div><div class="train-sub">Hold the ball, practise the off-cutter release motion 50 times without bowling. Muscle memory. Then bowl it against the wall 20 times watching the movement.</div></div></div>
+          <div class="train-item"><span class="train-icon">3</span><div><div class="train-text"><strong>Bowling Action Film</strong></div><div class="train-sub">Record your bowling action from the side and behind. Watch and find: where does your wrist go? Head position? Follow-through? Compare with 1 pro bowler you admire.</div></div></div>
+          <div class="train-item"><span class="train-icon">4</span><div><div class="train-text"><strong>Death Over Simulation</strong></div><div class="train-sub">Tell yourself: "Need 12 to win, last over, you're bowling." Set the mental pressure deliberately. Shadow-bowl 6 balls under that pressure. Trains composure.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+</main>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+const PLAYERS = [
+  {num:1, pos:'1',  role:'Batter (Opener)',                   filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:''},
+  {num:2, pos:'2',  role:'Batter (Opener)',                   filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:''},
+  {num:3, pos:'3',  role:'Batter (Top-order)',                filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:''},
+  {num:4, pos:'4',  role:'Batter (Top-order)',                filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:''},
+  {num:5, pos:'5',  role:'Batter (Middle-order)',             filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:''},
+  {num:6, pos:'6',  role:'Wicket-keeper / Batter',           filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:''},
+  {num:7, pos:'7',  role:'All-rounder (Bat / Fast Pace)',    filled:true,  name:'ILAMURUGAN N',   jersey:'11',pri:'All-rounder', sec:'Batting @6 + Bowling Death Overs', bat:'Right Hand', bowl:'Right Arm Fast', speed:'115-130', phone:'', remarks:'Good yorkers @death, Good running between wickets, Hitter'},
+  {num:8, pos:'8',  role:'All-rounder (Bat / Medium Pace)',  filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:''},
+  {num:9, pos:'9',  role:'All-rounder (Bat / Spin)',         filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:''},
+  {num:10,pos:'10', role:'Fast Bowler',                       filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:''},
+  {num:11,pos:'11', role:'Fast Bowler',                       filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:''},
+  {num:12,pos:'R1', role:'Reserve – Backup Batter',          filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:'', reserve:true},
+  {num:13,pos:'R2', role:'Reserve – Backup All-rounder',     filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:'', reserve:true},
+  {num:14,pos:'R3', role:'Reserve – Backup WK/Batter',       filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:'', reserve:true},
+  {num:15,pos:'R4', role:'Reserve – Backup Spinner',         filled:false, name:'',               jersey:'', pri:'', sec:'', bat:'', bowl:'', speed:'', phone:'', remarks:'', reserve:true},
+];
+
+const BAT_OPTIONS = ['','Right Hand','Left Hand','Both'];
+const BOWL_OPTIONS = ['','Right Arm Fast','Right Arm Medium','Right Arm Off-Spin','Right Arm Leg-Spin','Left Arm Fast','Left Arm Medium','Left Arm Spin','Does Not Bowl'];
+const PRI_OPTIONS  = ['','Batter','Wicket-keeper','All-rounder','Fast Bowler','Medium Bowler','Spinner'];
+
+// Load from localStorage
+function loadSaved(){
+  const saved = localStorage.getItem('rdk_squad_v2');
+  if(saved){
+    const data = JSON.parse(saved);
+    data.forEach((p,i)=>{ if(PLAYERS[i]) Object.assign(PLAYERS[i],p); });
+  }
+}
+
+// ─────────────────────────────────────────────
+// RENDER TABLE
+// ─────────────────────────────────────────────
+function renderTable(){
+  const tbody = document.getElementById('regBody');
+  tbody.innerHTML = '';
+  PLAYERS.forEach((p,i) => {
+    const tr = document.createElement('tr');
+    if(p.reserve) tr.className = 'reserve-row';
+    tr.innerHTML = `
+      <td><div class="pos-num">${p.num}</div></td>
+      <td><span style="font-family:'Space Mono';font-size:12px;color:var(--gold)">${p.pos}</span></td>
+      <td><span class="squad-role">${p.role}</span></td>
+      <td><div contenteditable="true" class="editable ${p.name?'player-filled':''}" data-idx="${i}" data-field="name" placeholder="Player Name">${p.name}</div></td>
+      <td><div contenteditable="true" class="editable" data-idx="${i}" data-field="jersey" placeholder="#" style="max-width:50px">${p.jersey}</div></td>
+      <td><select class="editable" data-idx="${i}" data-field="pri">${PRI_OPTIONS.map(o=>`<option${p.pri===o?' selected':''}>${o}</option>`).join('')}</select></td>
+      <td><div contenteditable="true" class="editable" data-idx="${i}" data-field="sec" placeholder="e.g. Batting @6">${p.sec}</div></td>
+      <td><select class="editable" data-idx="${i}" data-field="bat">${BAT_OPTIONS.map(o=>`<option${p.bat===o?' selected':''}>${o}</option>`).join('')}</select></td>
+      <td><select class="editable" data-idx="${i}" data-field="bowl">${BOWL_OPTIONS.map(o=>`<option${p.bowl===o?' selected':''}>${o}</option>`).join('')}</select></td>
+      <td><div contenteditable="true" class="editable" data-idx="${i}" data-field="speed" placeholder="e.g. 110">${p.speed}</div></td>
+      <td><div contenteditable="true" class="editable" data-idx="${i}" data-field="phone" placeholder="Phone">${p.phone}</div></td>
+      <td><div contenteditable="true" class="editable" data-idx="${i}" data-field="remarks" placeholder="Skills / notes" style="min-width:160px">${p.remarks}</div></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  addListeners();
+}
+
+function addListeners(){
+  document.querySelectorAll('[data-idx][data-field]').forEach(el => {
+    const idx   = parseInt(el.dataset.idx);
+    const field = el.dataset.field;
+    const isSelect = el.tagName === 'SELECT';
+    if(isSelect){
+      el.addEventListener('change',()=>{ PLAYERS[idx][field] = el.value; });
+    } else {
+      el.addEventListener('input',()=>{
+        PLAYERS[idx][field] = el.innerText.trim();
+        if(field==='name'){
+          el.classList.toggle('player-filled', !!el.innerText.trim());
+        }
+      });
+    }
+  });
+}
+
+// ─────────────────────────────────────────────
+// SAVE / EXPORT / CLEAR
+// ─────────────────────────────────────────────
+function saveData(){
+  localStorage.setItem('rdk_squad_v2', JSON.stringify(PLAYERS));
+  showToast('✅ Data Saved Locally!');
+  document.getElementById('saveStatus').textContent = '✓ Saved at '+new Date().toLocaleTimeString();
+}
+
+function exportData(){
+  let txt = '🏏 ROYAL DRAGON KINGS — SQUAD REGISTRATION\n';
+  txt += '='.repeat(60)+'\n\n';
+  PLAYERS.forEach(p=>{
+    txt += `#${p.num} [${p.pos}] ${p.role}\n`;
+    if(p.name)    txt += `  Name    : ${p.name}\n`;
+    if(p.jersey)  txt += `  Jersey  : #${p.jersey}\n`;
+    if(p.pri)     txt += `  Role    : ${p.pri}\n`;
+    if(p.sec)     txt += `  Detail  : ${p.sec}\n`;
+    if(p.bat)     txt += `  Batting : ${p.bat}\n`;
+    if(p.bowl)    txt += `  Bowling : ${p.bowl}\n`;
+    if(p.speed)   txt += `  Speed   : ${p.speed} km/h\n`;
+    if(p.phone)   txt += `  Phone   : ${p.phone}\n`;
+    if(p.remarks) txt += `  Notes   : ${p.remarks}\n`;
+    txt += '\n';
+  });
+  const blob = new Blob([txt],{type:'text/plain'});
+  const a    = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'RDK_Squad_Registration.txt';
+  a.click();
+  showToast('📤 Exported as TXT!');
+}
+
+function clearData(){
+  if(!confirm('Clear all data? This cannot be undone.')) return;
+  PLAYERS.forEach(p=>{
+    if(p.num!==7){ p.name='';p.jersey='';p.pri='';p.sec='';p.bat='';p.bowl='';p.speed='';p.phone='';p.remarks=''; }
+  });
+  renderTable();
+  localStorage.removeItem('rdk_squad_v2');
+  showToast('🗑 Cleared!');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ─────────────────────────────────────────────
+// NAV
+// ─────────────────────────────────────────────
+function showTab(tab){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sec-'+tab).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─────────────────────────────────────────────
+// COLLAPSIBLE
+// ─────────────────────────────────────────────
+function toggleCollapse(head){
+  const chevron = head.querySelector('.collapsible-chevron');
+  const body    = head.nextElementSibling;
+  chevron.classList.toggle('open');
+  body.classList.toggle('open');
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+loadSaved();
+renderTable();
+</script>
+</body>
+</html>
